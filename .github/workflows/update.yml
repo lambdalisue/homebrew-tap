@@ -1,0 +1,55 @@
+name: Update
+
+# A project's release workflow dispatches here once the archive its cask
+# installs is attached; a run by hand takes the same values.
+on:
+  repository_dispatch:
+    types: [update]
+  workflow_dispatch:
+    inputs:
+      cask:
+        description: The cask to update (e.g. paneleter)
+        required: true
+        type: string
+      version:
+        description: The release tag (e.g. v0.1.0)
+        required: true
+        type: string
+      sha256:
+        description: The SHA-256 of the archive the cask downloads
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # The values reach the script through the environment, so their text can
+    # never be read as shell.
+    env:
+      CASK: ${{ github.event.inputs.cask || github.event.client_payload.cask }}
+      VERSION: ${{ github.event.inputs.version || github.event.client_payload.version }}
+      SHA256: ${{ github.event.inputs.sha256 || github.event.client_payload.sha256 }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Update the cask
+        run: |
+          VERSION="${VERSION#v}"
+          [[ "$CASK" =~ ^[a-z0-9][a-z0-9-]*$ && -f "Casks/$CASK.rb" ]] || { echo "::error::not a cask here: $CASK"; exit 1; }
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]] || { echo "::error::not a version: $VERSION"; exit 1; }
+          [[ "$SHA256" =~ ^[0-9a-f]{64}$ ]] || { echo "::error::not a SHA-256: $SHA256"; exit 1; }
+          perl -i -pe 's/^  version "[^"]*"/  version "$ENV{VERSION}"/; s/^  sha256 "[0-9a-f]{64}"/  sha256 "$ENV{SHA256}"/' "Casks/$CASK.rb"
+          git diff
+      # Another project's release may have pushed since the checkout.
+      - name: Commit and push
+        run: |
+          if [ -n "$(git diff --name-only)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -am "Update ${CASK} to ${VERSION}"
+            git pull --rebase
+            git push
+          fi
