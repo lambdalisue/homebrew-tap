@@ -4,28 +4,28 @@
 class Vitro < Formula
   desc "Disposable development VMs driven from a CLI"
   homepage "https://github.com/lambdalisue/vitro"
-  version "0.6.6"
+  version "0.6.7"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/lambdalisue/vitro/releases/download/v0.6.6/vitro-v0.6.6-aarch64-apple-darwin.tar.gz"
-      sha256 "aa96e2ecec06dddd2c95a464e9944de391430328184dbcdd511e2d3ccf09c793"
+      url "https://github.com/lambdalisue/vitro/releases/download/v0.6.7/vitro-v0.6.7-aarch64-apple-darwin.tar.gz"
+      sha256 "4f1d08c8db8f704c753d59f89c6dbde04eaf4ed0e66288a760428b57cb691cf7"
     end
     on_intel do
-      url "https://github.com/lambdalisue/vitro/releases/download/v0.6.6/vitro-v0.6.6-x86_64-apple-darwin.tar.gz"
-      sha256 "ad6f69f23e8ab14da1757875017ed91dc65e90afaec13b1bb762fc011c1e9ebd"
+      url "https://github.com/lambdalisue/vitro/releases/download/v0.6.7/vitro-v0.6.7-x86_64-apple-darwin.tar.gz"
+      sha256 "0281b4c73a8acaab5c37b0c8c56cbb455e94ec1d30bc86b8cae865d16bb88b45"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/lambdalisue/vitro/releases/download/v0.6.6/vitro-v0.6.6-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "f415292299561b1991be987b4c90118942c8fa74c654e9e01c6e355a363ef96a"
+      url "https://github.com/lambdalisue/vitro/releases/download/v0.6.7/vitro-v0.6.7-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "144506095f9f49a471e93044f277d469846f53290ef27d2fde12b3732b36a2f0"
     end
     on_intel do
-      url "https://github.com/lambdalisue/vitro/releases/download/v0.6.6/vitro-v0.6.6-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "1273abd819eb946216ab809759aa22ef9326adf588b604d599f951b25996d20d"
+      url "https://github.com/lambdalisue/vitro/releases/download/v0.6.7/vitro-v0.6.7-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "9348e360782e020e17773f4026def0fac64c5a535d690bf563b557e984edd9a8"
     end
   end
 
