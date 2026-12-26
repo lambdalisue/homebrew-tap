@@ -1,6 +1,6 @@
 cask "paneleter" do
-  version "0.2.9"
-  sha256 "c651751b1de305d89ea61a89328521c0ade613e2168123329be4e5fd0e74b908"
+  version "0.2.10"
+  sha256 "867f96af215f6b08e2b83da6465fcfa220ef83e0755481c625657c2d5ca5d8a0"
 
   url "https://github.com/lambdalisue/paneleter/releases/download/v#{version}/paneleter-#{version}-macos-arm64.zip"
   name "Paneleter"
