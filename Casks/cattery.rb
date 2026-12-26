@@ -1,6 +1,6 @@
 cask "cattery" do
-  version "0.6.4"
-  sha256 "d3eb98acf61467812a2cdce087523969e3fe52dc031f404e21858b3eb0d605b4"
+  version "0.6.5"
+  sha256 "4339b92d5c0572961793897b77d48c464019003f7279dd919738ab2ebf0a2d06"
 
   url "https://github.com/lambdalisue/cattery/releases/download/v#{version}/Cattery_#{version}_aarch64.dmg"
   name "Cattery"
