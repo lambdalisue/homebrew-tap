@@ -2,27 +2,27 @@
 class Cclens < Formula
   desc "A lens onto your Claude Code usage"
   homepage "https://github.com/lambdalisue/cclens"
-  version "0.6.0"
+  version "0.6.1"
 
   on_macos do
     on_arm do
-      url "https://github.com/lambdalisue/cclens/releases/download/v0.6.0/cclens-v0.6.0-aarch64-apple-darwin.tar.gz"
-      sha256 "eefdca3b88414cde11fc9e5056941dca31341d1310b76ec1526384c44507b3b2"
+      url "https://github.com/lambdalisue/cclens/releases/download/v0.6.1/cclens-v0.6.1-aarch64-apple-darwin.tar.gz"
+      sha256 "d8e590e9665140f1c2b60c2696a12a21bc23ed3ed5d925dc0d48125418deb1e5"
     end
     on_intel do
-      url "https://github.com/lambdalisue/cclens/releases/download/v0.6.0/cclens-v0.6.0-x86_64-apple-darwin.tar.gz"
-      sha256 "b1919daa658a2b0a610dd9c7f88fffd341d11d4968017b895b7bdefdd93215cd"
+      url "https://github.com/lambdalisue/cclens/releases/download/v0.6.1/cclens-v0.6.1-x86_64-apple-darwin.tar.gz"
+      sha256 "acb5cc771e879167c023a4a4363301fab0b5d460afe3b6d28939c97e08b72cdf"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/lambdalisue/cclens/releases/download/v0.6.0/cclens-v0.6.0-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "d1042a6a60f088399ec4ea44b4864d595db61532ef6ac22e151b5e5757acb6d6"
+      url "https://github.com/lambdalisue/cclens/releases/download/v0.6.1/cclens-v0.6.1-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "39be0a35bcef4744ef213a771f1740ef224e49491d0f49a56afc34dc6a1c8ea1"
     end
     on_intel do
-      url "https://github.com/lambdalisue/cclens/releases/download/v0.6.0/cclens-v0.6.0-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "15904f3e9f9dc160ab009083149bb1ffecc5d030631e7e91412adb92be8bce58"
+      url "https://github.com/lambdalisue/cclens/releases/download/v0.6.1/cclens-v0.6.1-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "fd17e64e36dc81d47dd459de36dc96143b23f849a68881d7ab4ae4073bf4e1a0"
     end
   end
 
